@@ -184,3 +184,22 @@ body.gm{overflow:hidden}
 #ld .lt{position:absolute;top:14%;left:0;right:0;text-align:center;color:#f1e8dc;padding:0 20px}
 #ld .lt small{display:block;color:var(--c);font:600 .75rem system-ui;letter-spacing:.25em;text-transform:uppercase}
 #ld .lt b{display:block;font-weight:400;font-size:clamp(1.4rem,4vw,2.2rem);margin:.3em 0}#ld .lt i{display:block;color:#b9b2c9;transition:opacity .4s}
+
+/* ---- per-scene animations ---- */
+.stage{perspective:1400px}.bg svg{animation:kb 40s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08) translate(-1.5%,-1%)}}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}.fx i{position:absolute;display:block}
+.fx::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,#000a 100%);opacity:.35}
+.m-tense::after,.m-dark::after{opacity:.7;animation:vig 3s ease-in-out infinite alternate}.m-sad{filter:saturate(.75)}.m-warm::after{background:radial-gradient(ellipse at center,#ffb14a22,transparent 60%);opacity:1}
+@keyframes vig{to{opacity:.35}}
+.rd{top:-10%;width:1.5px;height:60px;background:linear-gradient(#cfe0f500,#cfe0f5aa);animation:rdf linear infinite}@keyframes rdf{to{transform:translate(-30px,120vh)}}
+.sn{top:-5%;border-radius:50%;background:#fff;opacity:.85;animation:snf linear infinite}@keyframes snf{50%{margin-left:18px}to{transform:translateY(110vh)}}
+.fg{left:-30%;width:160%;height:22%;background:radial-gradient(ellipse,#ffffff55,transparent 70%);filter:blur(14px);animation:fgd linear infinite alternate}@keyframes fgd{to{transform:translateX(18%)}}
+.mt{width:4px;height:4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px 3px #ffe9a888;animation:mtf ease-in-out infinite alternate}@keyframes mtf{from{transform:translate(0,0);opacity:.2}to{transform:translate(30px,-26px);opacity:1}}
+.em{bottom:8%;width:4px;height:4px;border-radius:50%;background:#ffb14a;box-shadow:0 0 8px 2px #ff8a2a;animation:emr 4s ease-out infinite;opacity:0}@keyframes emr{10%{opacity:1}to{transform:translate(20px,-45vh);opacity:0}}
+.lv{left:-5%;width:9px;height:5px;border-radius:5px 0;background:#c9a96baa;animation:lvf linear infinite}@keyframes lvf{to{transform:translate(115vw,60px) rotate(540deg)}}
+.panel{transform-origin:left center;animation:pgin .9s cubic-bezier(.2,.7,.2,1) both}@keyframes pgin{from{transform:rotateY(-50deg);opacity:0}}
+.panel.dia .text{font-family:"Segoe Script","Bradley Hand","Lucida Handwriting",cursive;font-style:italic;color:#2b2a45}
+.panel.dia .time{animation:ink 1.2s .4s both}@keyframes ink{from{opacity:0;filter:blur(4px)}}
+.text.wr::after{content:"✒";display:inline-block;margin-left:4px;color:var(--c);animation:nib .35s ease-in-out infinite alternate}@keyframes nib{to{transform:translate(2px,-3px) rotate(-12deg)}}
+.choices.show button{animation:fade .6s both}.choices.show button:nth-child(2){animation-delay:.12s}.choices.show button:nth-child(3){animation-delay:.24s}
