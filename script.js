@@ -3,6 +3,7 @@ const app = document.getElementById("app");
 const played = {}; // charId -> ending scene id
 
 function screen(html, color) {
+  const ld = document.getElementById("ld"); if (ld) { ld.classList.add("out"); setTimeout(() => ld.remove(), 500); }
   document.body.classList.remove("wide");
   app.style.setProperty("--c", color || "#e8b86b");
   app.innerHTML = '<div class="fade">' + html + "</div>";

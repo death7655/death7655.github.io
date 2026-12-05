@@ -166,3 +166,21 @@ body.gm{overflow:hidden}
 #gm.calm *{animation-duration:3s!important}#gm.calm .bd,#gm.calm .rn,#gm.calm .tw{display:none}
 #gm.calm{--calm:1}
 #gtop #gcalm{padding:8px 12px;background:#0006;font-size:.8rem}
+
+/* ---- loading scene ---- */
+#ld{position:fixed;inset:0;z-index:60;background:#0b0e26;animation:fade .5s both;transition:opacity .5s}#ld.out{opacity:0;pointer-events:none}
+#ld svg{position:absolute;inset:0;width:100%;height:100%}
+#ld .ls{animation:tw 3s ease-in-out infinite}#ld .lm{animation:bob 8s ease-in-out infinite}#ld .lcl{animation:drift linear infinite}
+#ld .lh1{animation:hs 40s ease-in-out infinite alternate}#ld .lh2{animation:hs 25s ease-in-out infinite alternate-reverse}
+#ld .lw{animation:glow 3s ease-in-out infinite alternate}#ld .lg{animation:glow 2.2s ease-in-out infinite alternate}
+#ld .fl2{animation:fl .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+#ld .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:wr 10s linear infinite}
+#ld .pen{animation:pen 10s ease-in-out infinite}
+@keyframes hs{to{transform:translateX(-30px)}}@keyframes glow{to{opacity:.55}}
+@keyframes wr{0%{stroke-dashoffset:1}12%,80%{stroke-dashoffset:0}92%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes pen{0%,100%{transform:translate(270px,335px)}25%{transform:translate(380px,350px)}50%{transform:translate(430px,342px)}75%{transform:translate(500px,366px)}}
+#ld .lf{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#ffd27a;box-shadow:0 0 10px 3px #ffd27a88;animation:rise linear infinite;opacity:0}
+@keyframes rise{10%{opacity:.9}to{transform:translate(30px,-110vh);opacity:0}}
+#ld .lt{position:absolute;top:14%;left:0;right:0;text-align:center;color:#f1e8dc;padding:0 20px}
+#ld .lt small{display:block;color:var(--c);font:600 .75rem system-ui;letter-spacing:.25em;text-transform:uppercase}
+#ld .lt b{display:block;font-weight:400;font-size:clamp(1.4rem,4vw,2.2rem);margin:.3em 0}#ld .lt i{display:block;color:#b9b2c9;transition:opacity .4s}
